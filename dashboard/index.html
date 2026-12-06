@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="title-block">
+    <h1>Token Launch Radar</h1>
+    <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth.</p>
+    <p class="meta" id="meta-line">Loading the snapshot…</p>
+  </div>
+  <nav class="views" aria-label="Views">
+    <button id="view-board" class="view-btn active" type="button">Radar board</button>
+    <button id="view-live" class="view-btn" type="button">Already trading</button>
+  </nav>
+</header>
+
+<section class="model-strip" id="model-strip">
+  <h2>The model <span class="model-version" id="model-version"></span></h2>
+  <p>
+    Implied value = TVL &times; <strong>category multiple</strong> &times; <strong>growth</strong> &times;
+    <strong>maturity</strong> &times; <strong>breadth</strong>. The category multiple is the median
+    market-cap/TVL ratio of the same category's protocols whose token already trades, calibrated on
+    this snapshot and capped at 3&times;. Growth follows the 7-day TVL change, maturity follows how
+    long the protocol has run with no token recorded, and breadth adds up to +10% for distribution
+    across chains. Every row shows its own multiples, so the ranking can be audited line by line.
+  </p>
+</section>
+
+<section class="controls" id="controls">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="f-category"><option value="">All categories</option></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="f-chain"><option value="">All chains</option></select>
+  </label>
+  <label class="ctl check">
+    <input id="f-watchlist" type="checkbox"> Watchlist only
+  </label>
+  <span class="count" id="row-count"></span>
+</section>
+
+<main id="main">
+  <div class="table-wrap" id="board-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank" class="num sortable">Rank</th>
+          <th data-sort="name" class="sortable">Protocol</th>
+          <th data-sort="category" class="sortable">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl_usd" class="num sortable">TVL</th>
+          <th data-sort="change_7d" class="num sortable">7d %</th>
+          <th data-sort="age_days" class="num sortable">Age</th>
+          <th data-sort="category_multiple" class="num sortable">Cat &times;</th>
+          <th data-sort="implied_value_usd" class="num sortable">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap hidden" id="live-wrap">
+    <p class="live-note">These protocols already trade. The radar never ranks them; it shows them at the
+      market's own values, because their market-cap/TVL ratios are what calibrate the board's model.</p>
+    <table id="live">
+      <thead>
+        <tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th>
+          <th class="num">Market cap</th><th class="num">MCap / TVL</th><th class="num">7d %</th></tr>
+      </thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </div>
+
+  <article id="detail" class="hidden"></article>
+</main>
+
+<footer class="foot">
+  <p id="source-line"></p>
+  <p>Implied values are this radar's own claims, computed only from the snapshot's figures. A protocol
+    listed here records no token in the snapshot; that is a statement about the record, not a promise
+    that a token will ever be issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
