@@ -1,1 +1,5 @@
-VGhpcyBmb2xkZXIgaG9sZHMgdGhlIGVudHJ5J3MgdGhyZWUgZGFzaGJvYXJkIGNhcHR1cmVzICgxLWJvYXJkLnBuZywKMi1kZXRhaWwucG5nLCAzLWZpbHRlcmVkLnBuZykuIFRoZXkgYXJlIHJlbmRlcmVkIGZyb20gdGhlIHByb2dyYW0ncyBvd24Kb3V0cHV0IGFuZCB1cGxvYWRlZCB0aHJvdWdoIEdpdEh1YidzIHdlYiBpbnRlcmZhY2UsIGJlY2F1c2UgdGhlIEFQSQpjb25uZWN0b3IgdXNlZCBmb3IgdGhlIHRleHQgZmlsZXMgY2Fubm90IGNhcnJ5IGJpbmFyeSBjb250ZW50LgpUaGlzIGRvdGZpbGUgaXMgaWdub3JlZCBieSB0aGUgcHJvZ3JhbSBhbmQgYnkgdGhlIHNjb3Jlci4K
+This folder holds the entry's three dashboard captures (1-board.png,
+2-detail.png, 3-filtered.png). They are rendered from the program's own
+output and uploaded through GitHub's web interface, because the API
+connector used for the text files cannot carry binary content.
+This dotfile is ignored by the program and by the scorer.
