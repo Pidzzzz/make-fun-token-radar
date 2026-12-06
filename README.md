@@ -1,5 +1,13 @@
 # Token Launch Radar
 
+[![make.fun bounty](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![make.fun rank](https://make.fun/badge/token-radar-01/Pidzzzz/make-fun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![make.fun reward](https://make.fun/badge/token-radar-01/Pidzzzz/make-fun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+
+An entry to the make.fun bounty [Build the best token launch radar](https://make.fun/bounty/token-radar-01) — referred by [make.fun/r/gqjjkq1j](https://make.fun/r/gqjjkq1j).
+
+Run it: `node main.ts --input <snapshot-dir> --output <output-dir>` (Node.js 22.18 or later, no dependencies).
+
 A radar for the make.fun `token-radar-01` bounty. It reads one sealed
 DefiLlama snapshot, ranks the protocols that record no token by an implied
 launch value, and publishes a static dashboard: a sortable, filterable
