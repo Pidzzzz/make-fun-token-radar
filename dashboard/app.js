@@ -135,9 +135,15 @@
     R.rows.forEach(function (x) { if (x.slug === slug) r = x; });
     if (!r) return;
     state.detail = slug;
-    var peers = r.model.category_peers > 0
-      ? 'median of ' + r.model.category_peers + ' traded ' + esc(r.category || '') + ' protocols'
-      : 'global median (no traded peers in this category)';
+    var peers;
+    if (r.model.category_peers === 0) {
+      peers = 'global median, no traded peers in this category';
+    } else if (r.model.category_peers < 4) {
+      peers = 'shrunk toward the global median from only ' + r.model.category_peers + ' traded ' +
+        esc(r.category || '') + ' peer' + (r.model.category_peers === 1 ? '' : 's');
+    } else {
+      peers = 'median of ' + r.model.category_peers + ' traded ' + esc(r.category || '') + ' protocols';
+    }
     detail.innerHTML =
       '<button class="back-btn" id="back-btn" type="button">&larr; Back to the board</button>' +
       '<h2>' + esc(r.name) + (r.in_watchlist ? '<span class="badge">Watchlist</span>' : '') + '</h2>' +
